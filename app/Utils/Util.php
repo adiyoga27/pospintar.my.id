@@ -676,6 +676,13 @@ class Util
                 }
             }
             
+            //Hanya izinkan ekstensi aman (cegah upload webshell .php/.phtml/dll)
+            $allowed_extensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'zip'];
+            $ext = strtolower($request->$file_name->getClientOriginalExtension());
+            if (!in_array($ext, $allowed_extensions)) {
+                throw new \Exception("Invalid file type");
+            }
+
             if ($request->$file_name->getSize() <= config('constants.document_size_limit')) {
                 $new_file_name = time() . '_' . $request->$file_name->getClientOriginalName();
                 if ($request->$file_name->storeAs($dir_name, $new_file_name)) {

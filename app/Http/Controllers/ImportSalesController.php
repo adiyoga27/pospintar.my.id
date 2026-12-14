@@ -100,7 +100,11 @@ class ImportSalesController extends Controller
 
     	if ($request->hasFile('sales')) {
 
-    		$file_name = time() . '_' . $request->sales->getClientOriginalName();
+    		$ext = strtolower($request->sales->getClientOriginalExtension());
+    		if (!in_array($ext, ['xls', 'xlsx', 'csv'])) {
+    			abort(422, 'Invalid file type');
+    		}
+    		$file_name = time() . '_' . mt_rand() . '.' . $ext;
     		$request->sales->storeAs('temp', $file_name);
 
             $parsed_array = $this->__parseData($file_name);
