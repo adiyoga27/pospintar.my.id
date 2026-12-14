@@ -25,8 +25,8 @@ Route::middleware(['setData'])->group(function () {
     Route::post('logout', 'Auth\LoginController@logout')->name('logout');
 
     // Registration Routes...
-    Route::get('register', 'Auth\RegisterController@showRegistrationForm')->name('register');
-    Route::post('register', 'Auth\RegisterController@register');
+    // Registrasi ditutup: diarahkan ke halaman login
+    Route::redirect('register', '/login')->name('register');
 
     // Password Reset Routes...
     Route::get('password/reset', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
@@ -34,8 +34,8 @@ Route::middleware(['setData'])->group(function () {
     Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
     Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
 
-    Route::get('/business/register', 'BusinessController@getRegister')->name('business.getRegister');
-    Route::post('/business/register', 'BusinessController@postRegister')->name('business.postRegister');
+    // Registrasi bisnis ditutup (lihat juga ALLOW_REGISTRATION di .env)
+    Route::redirect('/business/register', '/login')->name('business.getRegister');
     Route::post('/business/register/check-username', 'BusinessController@postCheckUsername')->name('business.postCheckUsername');
     Route::post('/business/register/check-email', 'BusinessController@postCheckEmail')->name('business.postCheckEmail');
 
