@@ -287,7 +287,7 @@ class SellingPriceGroupController extends Controller
             if ($request->hasFile('product_group_prices')) {
                 $file = $request->file('product_group_prices');
                 
-                $parsed_array = Excel::toArray([], $file);
+                $parsed_array = Excel::toArray(new \App\Imports\RawArrayImport, $file);
 
                 $headers = $parsed_array[0][0];
 

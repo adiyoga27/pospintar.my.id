@@ -133,7 +133,7 @@ class ImportSalesController extends Controller
 
     public function __parseData($file_name)
     {
-    	$array = Excel::toArray([], public_path('uploads/temp/' . $file_name))[0];
+    	$array = Excel::toArray(new \App\Imports\RawArrayImport, public_path('uploads/temp/' . $file_name))[0];
 
     	//remove blank columns from headers
     	$headers = array_filter($array[0]); 

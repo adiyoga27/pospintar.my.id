@@ -95,7 +95,7 @@ class ImportProductsController extends Controller
             if ($request->hasFile('products_csv')) {
                 $file = $request->file('products_csv');
 
-                $parsed_array = Excel::toArray([], $file);
+                $parsed_array = Excel::toArray(new \App\Imports\RawArrayImport, $file);
 
                 //Remove header row
                 $imported_data = array_splice($parsed_array[0], 1);

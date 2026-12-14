@@ -864,7 +864,7 @@ class ContactController extends Controller
 
             if ($request->hasFile('contacts_csv')) {
                 $file = $request->file('contacts_csv');
-                $parsed_array = Excel::toArray([], $file);
+                $parsed_array = Excel::toArray(new \App\Imports\RawArrayImport, $file);
                 //Remove header row
                 $imported_data = array_splice($parsed_array[0], 1);
                 
